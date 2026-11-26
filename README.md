@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,100:ec4899&height=220&section=header&text=Local%20AI%20Agent&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Python%20%C2%B7%20Ollama%20%C2%B7%20Tool%20Calling%20%E2%80%94%20built%20from%20scratch&descAlignY=55&descSize=20" width="100%"/>
@@ -56,12 +57,19 @@ It remembers the conversation, **saves every chat to disk so you can resume it l
 
 
 <br/>
+=======
+A local AI agent built from scratch in Python. It talks to a model running on Ollama through the OpenAI-compatible API, so there is no paid key and no framework hiding the logic.
+
+🌱 Work in progress: This project is in its early phase
+
+>>>>>>> 1fccc0517d6a2ea73e93cbe41e86caecf6b65151
 
 ## ✨ Features
 
 | | Feature | Details |
 |---|---|---|
 | 🧠 | **Conversation memory** | The full history is sent on every call, because the model itself has no memory |
+<<<<<<< HEAD
 | 💬 | **Saved chats** | Every chat is saved as its own JSON file in `chat_history/`, after every completed turn. Close the agent, come back later, and continue |
 | ▶️ | **Continue or start fresh** | At start the agent asks "Continue your last chat?". Fresh is the default, and resuming is a choice |
 | ⌨️ | **Chat commands** | `/new` starts a fresh chat, `/chats` lists saved chats, `/resume` picks one. These are handled by our code, so the model never sees them |
@@ -71,12 +79,19 @@ It remembers the conversation, **saves every chat to disk so you can resume it l
 | 🔧 | **Tool calling** | Tools are described with JSON schema and run by our own code |
 | 🔗 | **Chained tool calls** | A loop with a step limit (`MAX_STEPS = 5`) so it can never run forever |
 | 📝 | **Required parameters** | `get_city_weather` needs a `city`, declared in the schema |
+=======
+| 🎭 | **System prompt** | Sets the agent's behavior and style |
+| 🔧 | **Tool calling** | Tools are described with JSON schema and run by our own code |
+| 🔗 | **Chained tool calls** | A loop with a step limit (`MAX_STEPS = 5`) so it can never run forever |
+| 📝 | **Required parameters** | `get_city_weather` needs a city, declared in the schema |
+>>>>>>> 1fccc0517d6a2ea73e93cbe41e86caecf6b65151
 | 🛡️ | **Safe errors** | Tool failures go back to the model as text, so the program does not crash |
 | 🪲 | **Debug trace** | Grey step-by-step logs, switched on with `DEBUG=True` |
 | ⚡ | **Streaming responses** | The reply is printed token by token as the model generates it, so you do not wait for the full answer |
 | ⏹️ | **Stop with Ctrl+C** | Press `Ctrl+C` while the assistant is answering to stop the stream. The partial reply is kept in the history and you can ask the next question |
 | 🧵 | **Streamed tool calls** | Tool requests arrive in small chunks while streaming. The code stitches them together, including several tool calls in one step |
 | 🚧 | **Step-limit fallback** | If the model has not given a final answer after `MAX_STEPS`, you get a clear "could not finish" message instead of a hang |
+<<<<<<< HEAD
 | 📚 | **Agentic RAG** | The model decides when to call `search_knowledge_base`. Our code runs the search, so the model never touches the vector store |
 | ✂️ | **Chunking with metadata** | Each document is split at blank lines, one section per chunk, with the heading kept inside. Every chunk carries `source` and `chunk_id` |
 | 💾 | **Saved vector store** | Chunks are embedded once and saved to `vector_store.json`, so the next start loads instantly with no re-embedding |
@@ -84,11 +99,14 @@ It remembers the conversation, **saves every chat to disk so you can resume it l
 | 🧪 | **Chroma example** | One standalone script in `Code Snippets/` shows a vector database with our own embeddings and persistence. Not wired into the agent |
 
 <br/>
+=======
+>>>>>>> 1fccc0517d6a2ea73e93cbe41e86caecf6b65151
 
 ## 🧩 How it works
 
 The model **never runs code**. It only asks for a tool. Our Python code runs it, sends the result back, and the loop repeats until the model answers in plain text.
 
+<<<<<<< HEAD
 ```mermaid
 flowchart LR
     U([You]) --> M[simple_ai_assistant.py]
@@ -238,6 +256,20 @@ python3 "Code Snippets/chroma_simple.py"
 ```
 
 > The agent itself **does not use Chroma yet**. Only `rag.py` would need to change, because the tool just calls `search()`. `chromadb` is not in `requirements.txt`, because the agent does not need it.
+=======
+🧩 How it works
+The model never runs code. It only asks for a tool. Our Python code runs it, sends the result back, and the loop repeats until the model answers in plain text.
+```mermaid
+flowchart LR
+    You([You]) --> App[simple_ai_assistance.py]
+    App -->|history and tool list| LLM{{LLM on Ollama}}
+    LLM -->|final answer| Assistant([Assistant])
+    LLM -->|tool request| Tool[tools.run_tool]
+    Tool -->|result as text| App
+```
+📖 The 4-step loop in words (click to expand)
+⚡ Streaming: each call to the model is made with stream=True. Text is printed as soon as it arrives, while any tool request is collected piece by piece and run only after the stream ends.
+>>>>>>> 1fccc0517d6a2ea73e93cbe41e86caecf6b65151
 
 ## 🛠️ Available tools
 
@@ -246,6 +278,7 @@ python3 "Code Snippets/chroma_simple.py"
 | `get_current_time` | Returns the current local date and time |
 | `get_city_weather(city)` | One-line weather from the free `wttr.in` service |
 | `get_user_city` | Returns the user's city (hard-coded to `Bangalore` as a demo value) |
+<<<<<<< HEAD
 | `search_knowledge_base(query)` | Searches the company documents and returns the top 3 matching chunks, each labelled with its source |
 
 <br/>
@@ -262,6 +295,20 @@ ollama pull nomic-embed-text
 # 2. Get the code
 git clone https://github.com/MAZHARMIK/python-ai-agent-ollama.git
 cd python-ai-agent-ollama
+=======
+
+## ⚡ Quick start
+
+**Prerequisites:** Python 3.10+ and [Ollama](https://ollama.com) installed and running.
+
+```bash
+# 1. Download the model
+ollama pull qwen3:4b
+
+# 2. Get the code
+git clone https://github.com/jagdishrathod1302/Simple-AI-Assistance.git
+cd Simple-AI-Assistance
+>>>>>>> 1fccc0517d6a2ea73e93cbe41e86caecf6b65151
 
 # 3. Create and activate a virtual environment
 python -m venv .venv
@@ -274,6 +321,7 @@ pip install -r requirements.txt
 # 5. Create your settings file
 cp .env.example .env        # Windows: copy .env.example .env
 
+<<<<<<< HEAD
 # 6. Run (from the project root)
 python simple_ai_assistant.py
 ```
@@ -287,6 +335,15 @@ Type `exit`, `quit`, `bye` or `goodbye` to stop. Chat commands: `/new`, `/chats`
 > 📂 Always run the agent **from the project root**, because paths in `.env` are relative.
 
 <br/>
+=======
+# 6. Run
+python simple_ai_assistant.py
+```
+
+Type `exit`, `quit`, `bye` or `goodbye` to stop.
+
+<img width="735" height="202" alt="image" src="https://github.com/user-attachments/assets/0772d775-e019-410e-a51c-983726399d69" />
+>>>>>>> 1fccc0517d6a2ea73e93cbe41e86caecf6b65151
 
 ## ⚙️ Configuration
 
@@ -298,6 +355,7 @@ Settings live in `.env` (see `.env.example`):
 | `API_KEY` | Required by the client, ignored by Ollama. Any dummy value works |
 | `MODEL` | Exact model name from `ollama list`. It must support tool calling |
 | `DEBUG` | Set to `True` (capital T) to show the grey debug trace |
+<<<<<<< HEAD
 | `EMBED_MODEL` | The embedding model, for example `nomic-embed-text`. This is **not** the chat model |
 | `KB_FOLDER` | Folder with your `.txt` documents. Default: `knowledge_base` |
 | `VECTOR_STORE_FILE` | Where the embedded chunks are saved. Default: `knowledge_base/vector_store.json` |
@@ -319,10 +377,19 @@ Three changes in `tools.py`, and the chat loop stays untouched:
 > Also check the system prompt in simple_ai_assistant.py, so it does not tell the model to avoid your new tool.
 
 <br/>
+=======
+
+> 💡 Rules for `.env`: `NAME=value`, no spaces around `=`, no quotes. Restart the program after editing it.
+
+## 📸 More screenshots
+<img width="747" height="242" alt="image" src="https://github.com/user-attachments/assets/3a4521c9-8cfb-455e-902d-a73d7199b453" />
+<img width="1047" height="231" alt="image" src="https://github.com/user-attachments/assets/a8395ca0-b154-41c5-bab0-0a3190627005" />
+>>>>>>> 1fccc0517d6a2ea73e93cbe41e86caecf6b65151
 
 ## 📁 Project structure
 
 ```text
+<<<<<<< HEAD
 python-ai-agent-ollama/
 ├── simple_ai_assistant.py    chat loop, streaming, the agent loop and the /new /chats /resume commands
 ├── tools.py                  tool functions, TOOLS schema, run_tool()
@@ -389,3 +456,17 @@ If the content helped you and you'd like to support the channel with a coffee:
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:ec4899,100:6366f1&height=120&section=footer" width="100%"/>
 
 </div>
+=======
+Simple-AI-Assistance/
+├── simple_ai_assistance.py    chat loop, memory and the agent loop
+├── tools.py                   tool functions, TOOLS schema, run_tool()
+├── Utilities/
+│   └── utilities.py           grey debug log() helper
+├── .env.example               settings template
+├── requirements.txt           dependencies
+└── LICENSE                    MIT
+```
+
+
+
+>>>>>>> 1fccc0517d6a2ea73e93cbe41e86caecf6b65151
